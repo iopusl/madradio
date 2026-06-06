@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MadRadio — The Real Alternative</title>
+  <meta name="description" content="MadRadio is a desktop and Android radio player for WEQX 102.7 and the AAA / alternative airwaves, with now-playing metadata, album art, lyrics and recording." />
+  <link rel="icon" type="image/svg+xml" href="madradio.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink2: #0a0705;
+      --ink:  #1c1610;
+      --ink3: #2a2118;
+      --ivory: #f1e6cd;
+      --ivorydim: #b3a784;
+      --gold: #f6b93b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 30%, #241d16 0%, #0a0705 70%) fixed,
+        #0a0705;
+      line-height: 1.6;
+    }
+    .condensed { font-family: "Roboto Condensed", sans-serif; }
+    a { color: var(--gold); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero */
+    header { text-align: center; padding: 64px 0 28px; }
+    .crest { width: 132px; height: 132px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.6)); }
+    h1 {
+      font-family: "Roboto Condensed", sans-serif;
+      font-weight: 700;
+      letter-spacing: .16em;
+      font-size: clamp(40px, 9vw, 76px);
+      margin: 14px 0 2px;
+    }
+    .tagline {
+      font-family: "Roboto Condensed", sans-serif;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-size: 13px;
+      margin: 0;
+    }
+    .rule {
+      width: 160px; height: 3px; margin: 22px auto 0;
+      background: var(--gold);
+      box-shadow: 0 4px 0 -1px rgba(246,185,59,.25);
+    }
+    .lede {
+      text-align: center;
+      font-size: 19px;
+      color: var(--ivory);
+      max-width: 620px;
+      margin: 26px auto 0;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    h2 {
+      font-family: "Roboto Condensed", sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-size: 14px;
+      border-bottom: 1px solid rgba(246,185,59,.3);
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--ink);
+      border: 1px solid rgba(246,185,59,.22);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+    .card h3 {
+      font-family: "Roboto Condensed", sans-serif;
+      font-weight: 700;
+      margin: 0 0 4px;
+      font-size: 17px;
+    }
+    .card p { margin: 0; color: var(--ivorydim); font-size: 14px; }
+
+    .about p { color: var(--ivory); }
+    .about .muted { color: var(--ivorydim); font-size: 14px; }
+
+    footer {
+      text-align: center;
+      color: var(--ivorydim);
+      font-size: 13px;
+      padding: 40px 0 60px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      margin-top: 20px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .pill {
+      font-family: "Roboto Condensed", sans-serif;
+      font-size: 12px; letter-spacing: .06em;
+      border: 1px solid rgba(246,185,59,.4);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 3px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <!-- WNEW-FM '77 inspired deco crest -->
+      <svg class="crest" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MadRadio crest">
+        <defs>
+          <radialGradient id="bg" cx="0.5" cy="0.42" r="0.85">
+            <stop offset="0" stop-color="#241d16"/>
+            <stop offset="1" stop-color="#070504"/>
+          </radialGradient>
+          <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+        </defs>
+        <g clip-path="url(#round)">
+          <rect width="512" height="512" fill="url(#bg)"/>
+          <path d="M 190 134 L 190 52 L 232 52 L 256 100 L 280 52 L 322 52 L 322 134 L 296 134 L 296 90 L 270 132 L 242 132 L 216 90 L 216 134 Z" fill="#f1e6cd"/>
+          <rect x="206" y="146" width="100" height="9" rx="4" fill="#f1e6cd"/>
+          <g fill="#f1e6cd">
+            <path d="M 304 236 Q 408 188 478 176 Q 404 232 304 264 Z"/>
+            <path d="M 302 270 Q 392 232 452 224 Q 386 270 302 296 Z"/>
+            <path d="M 300 302 Q 372 274 424 268 Q 368 304 300 324 Z"/>
+            <path d="M 208 236 Q 104 188 34 176 Q 108 232 208 264 Z"/>
+            <path d="M 210 270 Q 120 232 60 224 Q 126 270 210 296 Z"/>
+            <path d="M 212 302 Q 140 274 88 268 Q 144 304 212 324 Z"/>
+          </g>
+          <path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z" fill="#f1e6cd"/>
+          <circle cx="256" cy="284" r="60" fill="#0a0705"/>
+          <circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/>
+          <polygon points="278,212 222,290 254,290 236,356 298,266 264,266" fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="210" cy="358" r="14" fill="#0a0705"/>
+          <circle cx="302" cy="358" r="14" fill="#0a0705"/>
+          <rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+        </g>
+      </svg>
+      <h1 class="condensed">MADRADIO</h1>
+      <p class="tagline">The Real Alternative</p>
+      <div class="rule"></div>
+      <p class="lede">A desktop &amp; Android radio player for <strong>WEQX 102.7</strong> and the
+        AAA / alternative airwaves — clean now-playing, album art, lyrics, and recording,
+        with a 1970s free-form-FM soul.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section>
+      <h2>What it does</h2>
+      <div class="grid">
+        <div class="card"><h3>Live radio, done right</h3><p>Streams WEQX plus a curated set of AAA / alternative / indie stations, with reliable reconnect.</p></div>
+        <div class="card"><h3>Now playing</h3><p>Reads ICY stream metadata and shows the current artist &amp; track in real time.</p></div>
+        <div class="card"><h3>Album art &amp; lyrics</h3><p>Cover art via the iTunes Search API and plain lyrics via LRCLIB.</p></div>
+        <div class="card"><h3>Recording</h3><p>Capture the stream continuously or split it song-by-song into clean files.</p></div>
+        <div class="card"><h3>Desktop citizen</h3><p>Media-key control and now-playing in the system tray / sound applet via MPRIS.</p></div>
+        <div class="card"><h3>Art-driven style</h3><p>The interface re-tints to the dominant color of each album cover.</p></div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About this app &amp; the Last.fm API</h2>
+      <p>MadRadio is a personal, non-commercial music-radio player. It uses the
+        <a href="https://www.last.fm/api">Last.fm API</a> to enrich the now-playing screen with
+        artist and track metadata — play counts, listener numbers, tags / genres, a short artist
+        bio, and similar artists — and, optionally, to scrobble what you listen to, to your own
+        Last.fm account.</p>
+      <p class="muted">It is not affiliated with Last.fm, WEQX, or WNEW. No listener data is
+        collected or shared; any Last.fm credentials stay on the user's own device.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>MadRadio — a personal radio player, in the spirit of free-form FM.</div>
+      <div class="pills">
+        <span class="pill">WEQX 102.7</span>
+        <span class="pill">Linux · GTK</span>
+        <span class="pill">Android</span>
+        <span class="pill">Media3 / GStreamer</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
