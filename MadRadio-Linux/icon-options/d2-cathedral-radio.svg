@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.40" r="0.85">
+      <stop offset="0" stop-color="#241d16"/>
+      <stop offset="1" stop-color="#070504"/>
+    </radialGradient>
+    <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- deco frequency ticks at the top -->
+    <g fill="#f1e6cd">
+      <rect x="150" y="96" width="8" height="26" rx="4"/>
+      <rect x="190" y="96" width="8" height="34" rx="4"/>
+      <rect x="230" y="96" width="8" height="40" rx="4"/>
+      <rect x="274" y="96" width="8" height="40" rx="4"/>
+      <rect x="314" y="96" width="8" height="34" rx="4"/>
+      <rect x="354" y="96" width="8" height="26" rx="4"/>
+    </g>
+
+    <!-- Cathedral / tombstone tube radio, larger and centered -->
+    <path d="M 156 392 L 156 264 Q 156 156 256 156 Q 356 156 356 264 L 356 392 Z"
+          fill="#f1e6cd"/>
+    <!-- speaker grille -->
+    <circle cx="256" cy="276" r="76" fill="#0a0705"/>
+    <!-- concentric grille rings -->
+    <circle cx="256" cy="276" r="76" fill="none" stroke="#f1e6cd" stroke-width="4"/>
+    <!-- lightning bolt through the grille -->
+    <polygon points="282,196 218,288 256,288 234,366 308,258 268,258"
+             fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/>
+    <!-- tuning knobs -->
+    <circle cx="200" cy="366" r="16" fill="#0a0705"/>
+    <circle cx="312" cy="366" r="16" fill="#0a0705"/>
+    <!-- base slot -->
+    <rect x="214" y="380" width="84" height="10" rx="5" fill="#0a0705"/>
+  </g>
+</svg>

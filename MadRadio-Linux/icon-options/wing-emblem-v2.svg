@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WNEW-tribute winged radio — "progression": layered deco fan-wings (leading bar +
+     radiating feather lines + stepped trailing edge), M cropped, transparent bg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 148 464 244" width="464" height="244">
+
+  <!-- ===== RIGHT WING ===== -->
+  <!-- top leading bar (layered) -->
+  <polygon points="300,208 482,158 478,172 300,222" fill="#f1e6cd"/>
+  <line x1="300" y1="215" x2="480" y2="165" stroke="#0a0705" stroke-width="2.5"/>
+  <!-- fan body -->
+  <polygon points="302,252 300,226 476,176 466,206 450,234 426,258 396,280" fill="#f1e6cd"/>
+  <!-- radiating feather lines -->
+  <g stroke="#0a0705" stroke-width="3" stroke-linecap="round">
+    <line x1="302" y1="252" x2="466" y2="206"/>
+    <line x1="302" y1="252" x2="450" y2="234"/>
+    <line x1="302" y1="252" x2="426" y2="258"/>
+    <line x1="302" y1="252" x2="396" y2="280"/>
+  </g>
+
+  <!-- ===== LEFT WING (mirror) ===== -->
+  <polygon points="212,208 30,158 34,172 212,222" fill="#f1e6cd"/>
+  <line x1="212" y1="215" x2="32" y2="165" stroke="#0a0705" stroke-width="2.5"/>
+  <polygon points="210,252 212,226 36,176 46,206 62,234 86,258 116,280" fill="#f1e6cd"/>
+  <g stroke="#0a0705" stroke-width="3" stroke-linecap="round">
+    <line x1="210" y1="252" x2="46" y2="206"/>
+    <line x1="210" y1="252" x2="62" y2="234"/>
+    <line x1="210" y1="252" x2="86" y2="258"/>
+    <line x1="210" y1="252" x2="116" y2="280"/>
+  </g>
+
+  <!-- ===== CATHEDRAL RADIO ===== -->
+  <path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z" fill="#f1e6cd"/>
+  <circle cx="256" cy="284" r="60" fill="#0a0705"/>
+  <circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/>
+  <polygon points="278,212 222,290 254,290 236,356 298,266 264,266"
+           fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="210" cy="358" r="14" fill="#0a0705"/>
+  <circle cx="302" cy="358" r="14" fill="#0a0705"/>
+  <rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+</svg>

@@ -1,0 +1,28 @@
+# Allow-list: only the published pieces are tracked; everything else in this folder
+# (archives, screenshots, notes, old prototypes) stays local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/index.html
+!/madradio.svg
+!/MadRadio-Project/
+!/MadRadio-Linux/
+
+# Build output and machine-local files
+build/
+.gradle/
+local.properties
+__pycache__/
+*.pyc
+*.bak
+*.bak[0-9]*
+*.apk
+*.deb
+*.keystore
+*.jks
+.idea/
+*.iml
+
+# Third-party reference image (not ours to publish)
+MadRadio-Linux/icon-options/wnew-ref.jpg

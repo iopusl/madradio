@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MadRadio</string>
+    <string name="add_station">Add Radio Station</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="record">Record</string>
+    <string name="stop_record">Stop Recording</string>
+    <string name="delete">Delete</string>
+    <string name="station_name">Station Name</string>
+    <string name="stream_url">Stream URL</string>
+    <string name="no_stations">No stations added yet</string>
+    <string name="now_playing">Now Playing</string>
+</resources>

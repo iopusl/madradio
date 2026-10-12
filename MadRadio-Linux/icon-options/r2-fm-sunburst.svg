@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7b24a"/>
+      <stop offset="0.55" stop-color="#e86a2a"/>
+      <stop offset="1" stop-color="#6e1810"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+    <!-- one sun ray, pointing up from the sun center (256,300) -->
+    <polygon id="ray" points="256,300 234,20 278,20"/>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+
+    <!-- sunburst rays (alternating warm tones) centered on the sun -->
+    <g>
+      <use href="#ray" fill="#ffd873" transform="rotate(0 256 300)"/>
+      <use href="#ray" fill="#ffe9a6" transform="rotate(22.5 256 300)"/>
+      <use href="#ray" fill="#ffd873" transform="rotate(45 256 300)"/>
+      <use href="#ray" fill="#ffe9a6" transform="rotate(67.5 256 300)"/>
+      <use href="#ray" fill="#ffd873" transform="rotate(90 256 300)"/>
+      <use href="#ray" fill="#ffe9a6" transform="rotate(112.5 256 300)"/>
+      <use href="#ray" fill="#ffd873" transform="rotate(135 256 300)"/>
+      <use href="#ray" fill="#ffe9a6" transform="rotate(157.5 256 300)"/>
+    </g>
+
+    <!-- the sun: horizontal stripe bands -->
+    <g>
+      <circle cx="256" cy="300" r="120" fill="#fff2cf"/>
+      <g>
+        <rect x="136" y="252" width="240" height="16" fill="#e86a2a"/>
+        <rect x="136" y="280" width="240" height="16" fill="#e86a2a"/>
+        <rect x="136" y="308" width="240" height="16" fill="#e86a2a"/>
+        <rect x="136" y="336" width="240" height="16" fill="#e86a2a"/>
+      </g>
+      <circle cx="256" cy="300" r="120" fill="none" stroke="#7a1f10" stroke-width="8"/>
+    </g>
+
+    <!-- broadcast tower silhouette in front -->
+    <g fill="#2a0c06">
+      <polygon points="256,150 238,330 274,330"/>
+      <rect x="206" y="326" width="100" height="14" rx="7"/>
+      <circle cx="256" cy="150" r="13"/>
+    </g>
+    <!-- little broadcast pings off the tower top -->
+    <g fill="none" stroke="#2a0c06" stroke-width="9" stroke-linecap="round">
+      <path d="M 286 132 A 40 40 0 0 1 286 168"/>
+      <path d="M 226 132 A 40 40 0 0 0 226 168"/>
+    </g>
+  </g>
+</svg>

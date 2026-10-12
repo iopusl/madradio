@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a6b"/>
+      <stop offset="1" stop-color="#141029"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <!-- equalizer bars, centered on a baseline -->
+  <g fill="url(#bar)">
+    <rect x="118" y="220" width="40" height="160" rx="20"/>
+    <rect x="178" y="150" width="40" height="230" rx="20"/>
+    <rect x="238" y="110" width="40" height="270" rx="20"/>
+    <rect x="298" y="180" width="40" height="200" rx="20"/>
+    <rect x="358" y="250" width="40" height="130" rx="20"/>
+  </g>
+  <!-- subtle reflection dots on top of bars -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="138" cy="220" r="20"/>
+    <circle cx="198" cy="150" r="20"/>
+    <circle cx="258" cy="110" r="20"/>
+    <circle cx="318" cy="180" r="20"/>
+    <circle cx="378" cy="250" r="20"/>
+  </g>
+</svg>

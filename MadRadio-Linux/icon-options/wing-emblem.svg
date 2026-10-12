@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WNEW-tribute winged emblem: the crest with the M cropped off, transparent bg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 170 456 222" width="456" height="222">
+  <!-- Art Deco speed-wings -->
+  <g fill="#f1e6cd">
+    <path d="M 304 236 Q 408 188 478 176 Q 404 232 304 264 Z"/>
+    <path d="M 302 270 Q 392 232 452 224 Q 386 270 302 296 Z"/>
+    <path d="M 300 302 Q 372 274 424 268 Q 368 304 300 324 Z"/>
+    <path d="M 208 236 Q 104 188 34 176 Q 108 232 208 264 Z"/>
+    <path d="M 210 270 Q 120 232 60 224 Q 126 270 210 296 Z"/>
+    <path d="M 212 302 Q 140 274 88 268 Q 144 304 212 324 Z"/>
+  </g>
+  <!-- Cathedral / tombstone tube radio -->
+  <path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z"
+        fill="#f1e6cd"/>
+  <circle cx="256" cy="284" r="60" fill="#0a0705"/>
+  <circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/>
+  <polygon points="278,212 222,290 254,290 236,356 298,266 264,266"
+           fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="210" cy="358" r="14" fill="#0a0705"/>
+  <circle cx="302" cy="358" r="14" fill="#0a0705"/>
+  <rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+</svg>

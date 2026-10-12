@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2440"/>
+      <stop offset="1" stop-color="#0c1020"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36d1ff"/>
+      <stop offset="1" stop-color="#5b6bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <!-- broadcast point -->
+  <circle cx="256" cy="246" r="26" fill="#36d1ff"/>
+  <!-- concentric signal arcs on both sides -->
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M 300 202 A 62 62 0 0 1 300 290" stroke-width="18" opacity="0.95"/>
+    <path d="M 330 172 A 104 104 0 0 1 330 320" stroke-width="18" opacity="0.65"/>
+    <path d="M 360 142 A 146 146 0 0 1 360 350" stroke-width="18" opacity="0.38"/>
+    <path d="M 212 202 A 62 62 0 0 0 212 290" stroke-width="18" opacity="0.95"/>
+    <path d="M 182 172 A 104 104 0 0 0 182 320" stroke-width="18" opacity="0.65"/>
+    <path d="M 152 142 A 146 146 0 0 0 152 350" stroke-width="18" opacity="0.38"/>
+  </g>
+  <!-- mast -->
+  <rect x="246" y="246" width="20" height="150" rx="10" fill="#cdd9f2"/>
+  <rect x="206" y="384" width="100" height="20" rx="10" fill="#cdd9f2"/>
+</svg>

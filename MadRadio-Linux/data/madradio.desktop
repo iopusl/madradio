@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MadRadio
+GenericName=Radio Player
+Comment=Stream WEQX and AAA/alternative radio with now-playing, art, lyrics and recording
+Exec=madradio
+Icon=madradio
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=radio;stream;music;weqx;icecast;
+StartupNotify=true
+StartupWMClass=MadRadio

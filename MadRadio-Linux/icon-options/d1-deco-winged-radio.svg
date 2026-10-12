@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.85">
+      <stop offset="0" stop-color="#221c16"/>
+      <stop offset="1" stop-color="#070504"/>
+    </radialGradient>
+    <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- Art Deco speed-wings (layered feathers, ivory with black gaps) -->
+    <g fill="#f1e6cd">
+      <!-- right wing -->
+      <polygon points="300,214 470,150 312,238"/>
+      <polygon points="300,242 450,196 312,264"/>
+      <polygon points="300,270 428,238 312,290"/>
+      <polygon points="300,296 402,276 312,314"/>
+      <!-- left wing (mirror) -->
+      <polygon points="212,214 42,150 200,238"/>
+      <polygon points="212,242 62,196 200,264"/>
+      <polygon points="212,270 84,238 200,290"/>
+      <polygon points="212,296 110,276 200,314"/>
+    </g>
+
+    <!-- Cathedral / tombstone tube radio -->
+    <path d="M 184 360 L 184 256 Q 184 168 256 168 Q 328 168 328 256 L 328 360 Z"
+          fill="#f1e6cd"/>
+    <!-- speaker grille -->
+    <circle cx="256" cy="262" r="58" fill="#070504"/>
+    <!-- lightning bolt through the grille -->
+    <polygon points="276,200 224,272 254,272 238,330 296,250 264,250"
+             fill="#f6b93b" stroke="#070504" stroke-width="5" stroke-linejoin="round"/>
+    <!-- tuning knobs -->
+    <circle cx="214" cy="338" r="13" fill="#070504"/>
+    <circle cx="298" cy="338" r="13" fill="#070504"/>
+    <!-- base slot (METROMEDIA STEREO bar) -->
+    <rect x="222" y="350" width="68" height="9" rx="4" fill="#070504"/>
+  </g>
+</svg>

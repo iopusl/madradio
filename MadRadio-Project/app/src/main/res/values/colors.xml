@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MadRadio deco palette (from the WNEW-FM '77 crest) -->
+    <color name="ink2">#FF0A0705</color>
+    <color name="ink">#FF1C1610</color>
+    <color name="ink3">#FF2A2118</color>
+    <color name="ivory">#FFF1E6CD</color>
+    <color name="ivory_dim">#FFB3A784</color>
+    <color name="gold">#FFF6B93B</color>
+    <color name="gold_press">#55F6B93B</color>
+</resources>

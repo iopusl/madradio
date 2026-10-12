@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 138 480 262" width="480" height="262">
+<g fill="#f1e6cd">
+ <polygon points="300,250 438,150 314,242"/><polygon points="300,256 462,178 314,248"/>
+ <polygon points="300,262 474,212 314,254"/><polygon points="300,268 472,246 314,260"/>
+ <polygon points="300,274 456,278 314,266"/><polygon points="300,280 430,302 314,272"/>
+ <polygon points="212,250 74,150 198,242"/><polygon points="212,256 50,178 198,248"/>
+ <polygon points="212,262 38,212 198,254"/><polygon points="212,268 40,246 198,260"/>
+ <polygon points="212,274 56,278 198,266"/><polygon points="212,280 82,302 198,272"/>
+</g>
+<path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z" fill="#f1e6cd"/><circle cx="256" cy="284" r="60" fill="#0a0705"/><circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/><polygon points="278,212 222,290 254,290 236,356 298,266 264,266" fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/><circle cx="210" cy="358" r="14" fill="#0a0705"/><circle cx="302" cy="358" r="14" fill="#0a0705"/><rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+</svg>

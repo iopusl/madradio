@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.85">
+      <stop offset="0" stop-color="#241d16"/>
+      <stop offset="1" stop-color="#070504"/>
+    </radialGradient>
+    <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- Art Deco speed-wings, centered on the bolt -->
+    <g fill="#f1e6cd">
+      <!-- right wing -->
+      <polygon points="292,236 478,196 304,262"/>
+      <polygon points="292,266 456,238 304,292"/>
+      <polygon points="292,296 430,280 304,320"/>
+      <!-- left wing -->
+      <polygon points="220,236 34,196 208,262"/>
+      <polygon points="220,266 56,238 208,292"/>
+      <polygon points="220,296 82,280 208,320"/>
+    </g>
+
+    <!-- central lightning bolt -->
+    <polygon points="286,150 206,288 250,288 226,400 322,242 274,242"
+             fill="#f6b93b" stroke="#070504" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+</svg>

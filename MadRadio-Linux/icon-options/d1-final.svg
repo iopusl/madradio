@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.85">
+      <stop offset="0" stop-color="#241d16"/>
+      <stop offset="1" stop-color="#070504"/>
+    </radialGradient>
+    <clipPath id="round"><rect width="512" height="512" rx="115"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- Deco "M" crest at the top -->
+    <path d="M 190 134 L 190 52 L 232 52 L 256 100 L 280 52 L 322 52 L 322 134
+             L 296 134 L 296 90 L 270 132 L 242 132 L 216 90 L 216 134 Z"
+          fill="#f1e6cd"/>
+    <!-- deco accent bar under the M -->
+    <rect x="206" y="146" width="100" height="9" rx="4" fill="#f1e6cd"/>
+
+    <!-- Art Deco speed-wings: thick, upward-curving layered feathers -->
+    <g fill="#f1e6cd">
+      <!-- right wing -->
+      <path d="M 304 236 Q 408 188 478 176 Q 404 232 304 264 Z"/>
+      <path d="M 302 270 Q 392 232 452 224 Q 386 270 302 296 Z"/>
+      <path d="M 300 302 Q 372 274 424 268 Q 368 304 300 324 Z"/>
+      <!-- left wing (mirror) -->
+      <path d="M 208 236 Q 104 188 34 176 Q 108 232 208 264 Z"/>
+      <path d="M 210 270 Q 120 232 60 224 Q 126 270 210 296 Z"/>
+      <path d="M 212 302 Q 140 274 88 268 Q 144 304 212 324 Z"/>
+    </g>
+
+    <!-- Cathedral / tombstone tube radio -->
+    <path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z"
+          fill="#f1e6cd"/>
+    <!-- speaker grille -->
+    <circle cx="256" cy="284" r="60" fill="#0a0705"/>
+    <circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/>
+    <!-- gold lightning bolt through the grille -->
+    <polygon points="278,212 222,290 254,290 236,356 298,266 264,266"
+             fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/>
+    <!-- tuning knobs -->
+    <circle cx="210" cy="358" r="14" fill="#0a0705"/>
+    <circle cx="302" cy="358" r="14" fill="#0a0705"/>
+    <!-- base slot -->
+    <rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<!-- MadRadio adaptive-icon foreground: WNEW-FM '77 deco crest
+     (M + speed-wings + cathedral radio + gold bolt), scaled into the safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <group
+        android:translateX="77"
+        android:translateY="105"
+        android:scaleX="0.70"
+        android:scaleY="0.70">
+
+        <!-- Deco "M" crest -->
+        <path
+            android:fillColor="#FFF1E6CD"
+            android:pathData="M190,134 L190,52 L232,52 L256,100 L280,52 L322,52 L322,134 L296,134 L296,90 L270,132 L242,132 L216,90 L216,134 Z" />
+        <!-- accent bar -->
+        <path
+            android:fillColor="#FFF1E6CD"
+            android:pathData="M206,146 L306,146 L306,155 L206,155 Z" />
+
+        <!-- Speed-wings (right) -->
+        <path android:fillColor="#FFF1E6CD" android:pathData="M304,236 Q408,188 478,176 Q404,232 304,264 Z" />
+        <path android:fillColor="#FFF1E6CD" android:pathData="M302,270 Q392,232 452,224 Q386,270 302,296 Z" />
+        <path android:fillColor="#FFF1E6CD" android:pathData="M300,302 Q372,274 424,268 Q368,304 300,324 Z" />
+        <!-- Speed-wings (left) -->
+        <path android:fillColor="#FFF1E6CD" android:pathData="M208,236 Q104,188 34,176 Q108,232 208,264 Z" />
+        <path android:fillColor="#FFF1E6CD" android:pathData="M210,270 Q120,232 60,224 Q126,270 210,296 Z" />
+        <path android:fillColor="#FFF1E6CD" android:pathData="M212,302 Q140,274 88,268 Q144,304 212,324 Z" />
+
+        <!-- Cathedral radio body -->
+        <path
+            android:fillColor="#FFF1E6CD"
+            android:pathData="M182,380 L182,270 Q182,182 256,182 Q330,182 330,270 L330,380 Z" />
+        <!-- speaker grille -->
+        <path
+            android:fillColor="#FF0A0705"
+            android:pathData="M196,284 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0 Z" />
+        <!-- grille ring -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFF1E6CD"
+            android:strokeWidth="4"
+            android:pathData="M196,284 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0 Z" />
+        <!-- gold lightning bolt -->
+        <path
+            android:fillColor="#FFF6B93B"
+            android:strokeColor="#FF0A0705"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round"
+            android:pathData="M278,212 L222,290 L254,290 L236,356 L298,266 L264,266 Z" />
+        <!-- tuning knobs -->
+        <path android:fillColor="#FF0A0705" android:pathData="M196,358 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0 Z" />
+        <path android:fillColor="#FF0A0705" android:pathData="M288,358 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0 Z" />
+        <!-- base slot -->
+        <path android:fillColor="#FF0A0705" android:pathData="M220,370 L292,370 L292,379 L220,379 Z" />
+    </group>
+</vector>

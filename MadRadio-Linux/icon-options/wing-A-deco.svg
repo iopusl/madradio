@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 138 480 262" width="480" height="262">
+<g stroke="#f1e6cd" stroke-linecap="round" fill="none">
+ <line x1="300" y1="224" x2="484" y2="198" stroke-width="16"/>
+ <line x1="300" y1="248" x2="456" y2="226" stroke-width="15"/>
+ <line x1="300" y1="270" x2="424" y2="254" stroke-width="14"/>
+ <line x1="300" y1="290" x2="392" y2="280" stroke-width="13"/>
+ <line x1="212" y1="224" x2="28"  y2="198" stroke-width="16"/>
+ <line x1="212" y1="248" x2="56"  y2="226" stroke-width="15"/>
+ <line x1="212" y1="270" x2="88"  y2="254" stroke-width="14"/>
+ <line x1="212" y1="290" x2="120" y2="280" stroke-width="13"/>
+</g>
+<path d="M 182 380 L 182 270 Q 182 182 256 182 Q 330 182 330 270 L 330 380 Z" fill="#f1e6cd"/><circle cx="256" cy="284" r="60" fill="#0a0705"/><circle cx="256" cy="284" r="60" fill="none" stroke="#f1e6cd" stroke-width="4"/><polygon points="278,212 222,290 254,290 236,356 298,266 264,266" fill="#f6b93b" stroke="#0a0705" stroke-width="6" stroke-linejoin="round"/><circle cx="210" cy="358" r="14" fill="#0a0705"/><circle cx="302" cy="358" r="14" fill="#0a0705"/><rect x="220" y="370" width="72" height="9" rx="4" fill="#0a0705"/>
+</svg>
