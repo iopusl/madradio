@@ -94,6 +94,19 @@ now-playing (passes the current track/artist). Per-song cache; "no lyrics found"
 miss (e.g. a station that reports artist/title reversed). LRCLIB API verified via curl;
 on-device UI pending a field test (locked screen blocked automated checks).
 
+## Public release (2026-10-12)
+Open-sourced as **github.com/iopusl/madradio** (MIT), with the Android app, Linux app
+and homepage in one repo. Before going public:
+- **Per-station title parsing** (`IcyTitleParser` / `titles.py`): KUTX, The Current
+  and show names; see KNOWN_ISSUES §D.
+- **Song-by-song recording removed** (stream ripping); recording is continuous-only.
+- **Ad blocking considered and dropped**; the pro-station stance above stands.
+- **Personal details scrubbed**; the README states the app isn't affiliated with any
+  station.
+
+Next: signed **v1.1.0** GitHub release (APK + `.deb`), then a Reddit post. Process in
+[RELEASING.md](RELEASING.md).
+
 ## Later / nice-to-have
 - A small in-app debug/health screen (live state + last N log lines) to make future
   triage laptop-free.
