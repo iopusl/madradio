@@ -33,7 +33,7 @@ keytool -genkeypair -v -keystore ~/.madradio/madradio-release.jks -alias madradi
 Anyone can read the certificate's name fields from the APK, so use a handle, not a real name.
 
 `app/build.gradle` reads `keystore.properties` if it exists; without it,
-`assembleRelease` still builds, but as `app-release-unsigned.apk`.
+or if it's incomplete, `assembleRelease` still builds, but as `app-release-unsigned.apk`.
 
 ## Cutting a release
 1. Bump `versionCode` (+1) and `versionName` in `app/build.gradle`.
@@ -43,7 +43,7 @@ Anyone can read the certificate's name fields from the APK, so use a handle, not
    ```
 3. Verify the signature:
    ```sh
-   $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs \
+   $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs \
      app/build/outputs/apk/release/app-release.apk
    ```
 4. Build the Linux package: `cd ../MadRadio-Linux && ./build_deb.sh`.

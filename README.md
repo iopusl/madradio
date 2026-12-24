@@ -33,7 +33,7 @@ the stations listed.
 | `index.html` | The GitHub Pages homepage. |
 
 ## Building
-**Android** — needs JDK 17 and Android SDK 34:
+**Android** — needs JDK 17 and Android SDK 36:
 ```sh
 cd MadRadio-Project
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk

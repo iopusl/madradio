@@ -12,8 +12,8 @@ Use these verified working streams to test your app:
 ## Other Tested Stations
 
 ### KEXP 90.3 FM (Seattle)
-**URL:** http://live-mp3-128.kexp.org/kexp128.mp3
-**Format:** MP3 128kbps
+**URL:** https://kexp.streamguys1.com/kexp160.aac
+**Format:** AAC 160kbps
 **Metadata:** Yes ✅
 
 ### Radio Paradise
@@ -48,7 +48,7 @@ Example: http://stream-01.surfernetwork.com:8000/WEQX
 ```
 http://server.com/stream.mp3
 ```
-Example: http://live-mp3-128.kexp.org/kexp128.mp3
+Example: https://current.stream.publicradio.org/current.mp3
 
 **AAC Streams:**
 ```

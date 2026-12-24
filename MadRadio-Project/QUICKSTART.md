@@ -86,7 +86,7 @@ http://[server]:8000/stream
 
 **"SDK not found"**
 - In Android Studio, go to Tools → SDK Manager
-- Install Android SDK 34
+- Install Android SDK 36
 
 **"App won't install on phone"**
 - Make sure USB Debugging is enabled

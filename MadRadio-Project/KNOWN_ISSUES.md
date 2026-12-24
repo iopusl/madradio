@@ -1,7 +1,6 @@
 # MadRadio — Known Issues & Diagnostic Playbook
 
-Status as of the latest build (the one with `CONTROLLER CMD` instrumentation +
-external-stop recovery suppression). See `ARCHITECTURE.md` for how the pieces fit.
+Status as of 2026-12-24 (Media3 1.11.2, single notification). See `ARCHITECTURE.md` for how the pieces fit.
 
 Severity: 🔴 breaks playback / car audio · 🟠 degraded · 🟡 minor / cleanup
 
@@ -9,65 +8,35 @@ Severity: 🔴 breaks playback / car audio · 🟠 degraded · 🟡 minor / clea
 
 ## Open issues
 
-### 🔴 1. Android Auto sends `stop()` — the IDLE-storm root cause (CONFIRMED)
-**Symptom:** In a car with Android Auto, playback gets stopped — often in bursts of
-rapid `stop`s 0–6 s after each play attempt, so playback can't establish. Does **not**
-happen without Android Auto (fine in the 2018 Transit van; storms in the 2024 Escape).
+### 🟠 1. Self-inflicted `stop()` after every start — FIXED 2026-12-24, car test pending
+**Was:** playback started, stopped within a second, then reconnected; in the car this showed
+up as bursts of stops (the "IDLE storm") and could wedge the audio when switching apps.
 
-**Confirmed cause (06-02 log):** A **controller sends `CONTROLLER CMD: stop`** ~6 s
-after `READY`, and again on every recovery attempt — 52 stops in one day. The silent
-`STATE_IDLE` (no `onPlayerError`) was always an external `stop()`, never a stream
-failure.
+**Cause:** the log from 2026-12-10 to 12-24 attributes all 734 STOP commands to our **own
+package**, none to Android Auto (`gearhead`) or Assistant. The service posted its own
+notification while Media3 posted a second one. When ours took over the foreground slot,
+Media3's was dismissed, and its dismiss action is a STOP command.
 
-**Timing nuance:** stop-after-READY ranges 0 s … 1106 s. Long ones (minutes) are
-normal end-of-drive/pause. The **bug is the 0–6 s bursts** where Auto immediately
-re-stops every play (e.g. 07:59–08:00 on 06-02).
+**Fix:** `onUpdateNotification()` is overridden so there is only one notification. On-device,
+stops after start went from one per start to zero.
 
-**Still open:** *which* controller sends it — Android Auto (`gearhead`) or Google
-Assistant / the Google app (`googlequicksearchbox`), both of which connect. The latest
-build adds `onPlayerCommandRequest` logging (`CMD REQUEST: STOP from <package>`) to
-attribute it on the next drive.
-
-**Status:** Root cause confirmed (external `stop`); culprit controller pending one more
-Auto drive. The focus-fight is already neutralized (recovery suppressed after a stop —
-see #2), so it should no longer wedge car audio.
-
-**Next step / candidate fixes once attributed:**
-- If `googlequicksearchbox` → likely Assistant media governance; check Assistant /
-  "Hey Google while driving" settings, and whether the session advertises commands it
-  shouldn't.
-- If `gearhead` → session-validity issue; compare `onAddMediaItems` /
-  `onPlaybackResumption` / browse-tree mediaIds against the UAMP reference (Auto can
-  reject playback whose item doesn't match what it browsed).
-- `onPlayerCommandRequest` can also *deny* a spurious `STOP` (return non-success), but
-  only after we're sure it's spurious — blanket-denying breaks the user's own stop.
+**Still to confirm:** a drive with Android Auto, including switching to another media app.
+`grep -c "Spurious self-STOP" madradio.log` should stay at 0 for new entries.
 
 ---
 
-### 🔴 2. Audio-focus deadlock when switching apps in the car
-**Symptom:** While MadRadio was active over Android Auto, pressing play in another
-media app (Plexamp) lost MadRadio's audio but Plexamp didn't come through either —
-the vehicle audio wedged and needed a power-button reset; neither app would recover.
+### 🟠 2. Audio-focus deadlock when switching apps in the car
+**Was:** switching from MadRadio to Plexamp left neither app playing. The stops in §1 made
+recovery keep calling `play()`, which re-grabs audio focus.
 
-**Root cause:** Tied to #1. During the IDLE-storm, recovery kept calling `play()`,
-which re-grabs audio focus. Switching to Plexamp put two apps in a focus tug-of-war.
-
-**Mitigation (in latest build):** `triggerRecovery()` now backs off for
-`EXTERNAL_STOP_SUPPRESS_MS = 6 s` after any controller `stop`/`pause`/`clearMediaItems`,
-so we stop fighting for focus. Worst case becomes "press play once to resume" (which
-matches the milder afternoon-drive behavior), not a wedged car.
-
-**Status:** Mitigated, pending confirmation on the next drive. Full fix depends on #1.
+**Status:** recovery backs off for 6 s after a stop from **another** app
+(`EXTERNAL_STOP_SUPPRESS_MS`), and §1 removes the storm that triggered it. Confirm on the
+same drive.
 
 ---
 
-### 🟠 3. Silent `STATE_IDLE` with no error (root cause of #1/#2)
-**Symptom:** The player reaches `IDLE` without any `onPlayerError`. The stream itself
-is healthy (proven — 80 s continuous `curl`, survives past token expiry), so this is
-**client-side**, not the network.
-
-**Status:** This is the same underlying mystery as #1. The command instrumentation is
-the tool to resolve it. Until then, the recovery machinery compensates.
+### 🟢 3. Silent `STATE_IDLE` with no error — explained by §1
+A STOP command produces exactly this state. Recovery stays in place for real stream drops.
 
 ---
 
@@ -97,18 +66,6 @@ tags the source, e.g. `-> <url> [itunes]`.
 
 ---
 
-### 🟡 6. Single-station hard-coding
-The service assumes WEQX throughout. Multi-station ("flesh out the app") is blocked on
-the `Station`-strategy refactor noted above.
-
-### 🟡 7. Dead code
-`service/WeqxScraper.kt` and `service/MetadataParser.kt` have **zero references**
-(legacy from the old web-scraping / polling design). Safe to delete; kept only so the
-git history / `summary.txt` references resolve. Deleting them reduces confusion about
-how metadata actually works (it's in-stream ICY now).
-
----
-
 ### 🟡 8. WEQX now-playing stalls upstream (2026-10-07 →)
 WEQX's own title system stops updating for hours; the stream ICY title and the website
 feed (`weqx.com/wp-content/mu-plugins/inc/songhistory.php`) are fed by the same system
@@ -121,12 +78,18 @@ channel (only `Music`/`Simulcast`). Nothing to parse.
 
 ## Fixed (kept for history / regression awareness)
 
+### ✅ E. KEXP stopped playing (2026-12-24)
+KEXP's `kexp128.mp3` address returns 502. The preset now uses
+`https://kexp.streamguys1.com/kexp160.aac`, and saved stations are updated in place (DB v5
+migration on Android, `MOVED_STREAMS` on Linux).
+
 ### ✅ D. Per-station title formats (2026-10-11)
 `data/IcyTitleParser` (unit-tested with real captured titles) replaces the hard-coded
 "Artist - Track" split: KUTX is `Track - Artist`, The Current is `Track-Artist`;
 KUTX's every-30 s "You are Listening to …" and "The Current-" IDs are ignored as filler
 (previously they blanked the art and cancelled every KUTX scrobble); WTMD/WXPN show
-names are shown but not scrobbled. Linux `app.py` still has the old split.
+names are shown but not scrobbled. The Linux port is `titles.py`. 2026-12-24: KEXP's
+"<Host> - The Midday Show" is treated as a show too.
 
 ### ✅ A. Pauses on every song change — *the original report*
 **Cause:** `applyMetadataToPlayer()` called `player.replaceMediaItem()` on each ICY

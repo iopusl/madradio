@@ -1,7 +1,7 @@
 # MadRadio — Architecture
 
-A single-station Android radio app for **WEQX 102.7 FM**, built on Media3/ExoPlayer
-with Android Auto support, live now-playing metadata, and album art.
+A multi-station Android radio app built around **WEQX 102.7 FM**, using Media3/ExoPlayer,
+with Android Auto, live now-playing metadata, album art, alarms and recording.
 
 This document describes how the app is actually wired **today**. Where the older
 `summary.txt` disagrees (e.g. it describes 60-second website scraping), this doc
@@ -16,9 +16,9 @@ wins — the metadata path was rewritten to use in-stream ICY metadata.
 | Package | `com.radiostream` |
 | Module source | `MadRadio-Project/` (the active project; `RadioStreamApp-Updated/` is an older copy) |
 | Java | **17** required (`org.gradle.java.home` in `gradle.properties`) |
-| Gradle | wrapper 8.4 |
-| Media3 | **1.3.1** (`media3-exoplayer`, `media3-session`, `media3-ui`) |
-| SDK | compileSdk/targetSdk 34, minSdk 23 |
+| Gradle | wrapper 8.13, Android Gradle Plugin 8.13.2, Kotlin 2.2.21 |
+| Media3 | **1.11.2** (`media3-exoplayer`, `media3-session`, `media3-ui`) |
+| SDK | compileSdk 36, targetSdk 34, minSdk 23 |
 | Android SDK path | `~/android-sdk` (set in `local.properties` as `sdk.dir=`) |
 
 ```bash
@@ -46,15 +46,18 @@ screen and `adb connect` to it. Pairing persists; you rarely need to re-pair.
 
 | File | Role | Status |
 |---|---|---|
-| `service/RadioPlaybackService.kt` | **The whole engine** (939 lines). `MediaLibraryService` + ExoPlayer + session + recovery + metadata + notification + recording. | Active, central |
+| `service/RadioPlaybackService.kt` | **The whole engine.** `MediaLibraryService` + ExoPlayer + session + recovery + metadata + notification + recording. | Active, central |
 | `service/StreamUrlResolver.kt` | Resolves the surfernetwork redirect chain to a directly-playable tokenized URL. | Active |
-| `service/AlbumArtFetcher.kt` | Looks up cover art via MusicBrainz + Cover Art Archive. | Active (flaky — see KNOWN_ISSUES) |
+| `service/AlbumArtFetcher.kt` | Looks up cover art via the iTunes Search API, with MusicBrainz + Cover Art Archive as fallback. | Active |
 | `service/FileLogger.kt` | Append-only logger to `…/files/madradio.log` (512 KB, one rotation `.1`). | Active — primary debugging tool |
-| `MainActivity.kt` | UI: station list, play/pause, now-playing display. Holds its own `MediaController`. | Active |
+| `MainActivity.kt` | UI: now-playing, play/pause, and buttons to the other screens. Holds its own `MediaController`. | Active |
 | `data/` (`RadioStation`, `RadioStationDao`, `RadioDatabase`) | Room store for user stations. | Active |
 | `adapter/RadioStationAdapter.kt` | RecyclerView adapter for the station list. | Active |
-| `service/WeqxScraper.kt` | Old website-scraping metadata source. | **DEAD CODE** — 0 references |
-| `service/MetadataParser.kt` | Old Icecast/Shoutcast polling parser. | **DEAD CODE** — 0 references |
+| `data/Station.kt`, `StationPresets.kt` | Per-station strategy (URL, metadata, art) and the seeded presets. | Active |
+| `data/IcyTitleParser.kt` | Per-station title formats: song / show / break / filler. Unit-tested. | Active |
+| `service/StreamRecorder.kt` | Records the stream to one file over its own connection. | Active |
+| `alarm/` | Wake-to-radio scheduling, firing and re-arming after reboot. | Active |
+| `DebugActivity.kt` | Live engine state and the end of the log (Settings → Debug info and log). | Active |
 
 ---
 
@@ -189,13 +192,19 @@ media apps; the suppression rules above keep recovery from stealing focus back.
 ## 8. Android Auto integration
 
 `MediaLibrarySession.Callback` in `RadioPlaybackService`:
-- `onGetLibraryRoot` / `onGetChildren` — exposes a one-item browse tree (WEQX).
-- `onAddMediaItems` — resolves a fresh URL and builds the WEQX `MediaItem` when a
+- `onGetLibraryRoot` / `onGetChildren` — exposes WEQX plus every saved station.
+- `onAddMediaItems` — looks the station up by media id and builds its `MediaItem` when a
   controller adds/plays it.
-- `onPlaybackResumption` — restores the WEQX item for "resume" requests.
+- `onPlaybackResumption` — restores the last-played station for "resume" requests.
 - `onConnect` — grants default session + player commands.
 
 This area is where the open reliability issues cluster (see KNOWN_ISSUES §1–3).
+
+---
+
+**One notification.** `onUpdateNotification()` is overridden so only the service's own
+notification exists. Don't call `super` there: a second, Media3-owned notification brings
+back the self-STOP bug (KNOWN_ISSUES §1).
 
 ---
 

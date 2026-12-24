@@ -19,7 +19,7 @@ A fully-featured Android radio streaming app with Android Auto support, recordin
 ## Requirements
 
 - Android Studio Hedgehog (2023.1.1) or later
-- Android SDK 34
+- Android SDK 36
 - Minimum Android version: 6.0 (API 23)
 - Target Android version: 14 (API 34)
 
@@ -188,7 +188,7 @@ RadioStreamApp/
 │   │       │   │   └── RadioDatabase.kt       # Database setup
 │   │       │   └── service/
 │   │       │       ├── RadioPlaybackService.kt # Media playback
-│   │       │       └── MetadataParser.kt       # Stream metadata
+│   │       │       └── StreamRecorder.kt       # Recording
 │   │       ├── res/
 │   │       │   ├── layout/                    # UI layouts
 │   │       │   ├── values/                    # Strings & styles
@@ -238,7 +238,6 @@ The code is modular and well-commented. You can easily extend:
 
 - Recording quality depends on stream quality
 - Some DRM-protected streams won't work
-- Metadata updates every 10 seconds (configurable)
 - Android Auto requires physical connection or wireless Android Auto support
 
 ## Example Stations to Try
@@ -249,7 +248,7 @@ Add these to test the app:
 - URL: `http://stream-01.surfernetwork.com:8000/WEQX`
 
 **KEXP Seattle**
-- URL: `http://live-mp3-128.kexp.org/kexp128.mp3`
+- URL: `https://kexp.streamguys1.com/kexp160.aac`
 
 **Radio Paradise**
 - URL: `http://stream.radioparadise.com/aac-320`

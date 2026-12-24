@@ -69,7 +69,7 @@ nano ~/.bashrc
 export ANDROID_HOME=$HOME/android-sdk
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
-export PATH=$PATH:$ANDROID_HOME/build-tools/34.0.0
+export PATH=$PATH:$ANDROID_HOME/build-tools/35.0.0
 
 # Save and exit (Ctrl+X, Y, Enter)
 
@@ -87,7 +87,7 @@ echo $ANDROID_HOME
 yes | sdkmanager --licenses
 
 # Install required SDK components
-sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;35.0.0"
 
 # Verify installation
 sdkmanager --list | grep installed

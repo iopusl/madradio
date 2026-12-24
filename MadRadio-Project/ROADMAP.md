@@ -108,8 +108,14 @@ Next: signed **v1.1.0** GitHub release (APK + `.deb`), then a Reddit post. Proce
 [RELEASING.md](RELEASING.md).
 
 ## Later / nice-to-have
-- A small in-app debug/health screen (live state + last N log lines) to make future
-  triage laptop-free.
+- Raise `targetSdk` from 34. 35+ forces edge-to-edge layouts, so every screen needs checking.
+
+## Update (2026-12-24)
+- **KEXP** moved to its working stream, including in existing installs.
+- **Self-stop bug fixed**; see KNOWN_ISSUES §1. Needs one Android Auto drive to confirm.
+- **Libraries updated**: Media3 1.11.2, Kotlin 2.2.21, AGP 8.13.2, Gradle 8.13, Room 2.8.4,
+  compileSdk 36.
+- **Debug screen** added: Settings → Debug info and log.
 
 ## Preset stations (2026-06-02)
 Seeded a curated AAA/alternative set "in the vein of WEQX" (`data/StationPresets.kt`),
