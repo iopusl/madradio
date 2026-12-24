@@ -22,7 +22,9 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
+import android.support.v4.media.session.MediaSessionCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.media3.common.FlagSet
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
@@ -138,6 +140,11 @@ class RadioPlaybackService : MediaLibraryService() {
         .build()
 
     companion object {
+        /** Live engine state for [com.radiostream.DebugActivity]; null when the service is
+         *  not running. Call on the main thread (it reads the player). */
+        var healthProvider: (() -> List<Pair<String, String>>)? = null
+            private set
+
         private const val NOTIFICATION_ID = 1
         private const val CHANNEL_ID = "RadioPlaybackChannel"
         private const val STREAM_USER_AGENT = "WinampMPEG/5.0"
@@ -153,6 +160,9 @@ class RadioPlaybackService : MediaLibraryService() {
 
         const val ACTION_SLEEP = "com.radiostream.action.SLEEP"
         const val EXTRA_SLEEP_MINUTES = "sleep_minutes"  // 0 = cancel
+
+        // Play/pause button in our notification.
+        const val ACTION_TOGGLE_PLAYBACK = "com.radiostream.action.TOGGLE_PLAYBACK"
 
         // Ask the service to re-broadcast current now-playing (e.g. when the UI resumes).
         const val ACTION_REQUEST_METADATA = "com.radiostream.action.REQUEST_METADATA"
@@ -658,7 +668,8 @@ class RadioPlaybackService : MediaLibraryService() {
 
             override fun onPlaybackResumption(
                 mediaSession: MediaSession,
-                controller: MediaSession.ControllerInfo
+                controller: MediaSession.ControllerInfo,
+                isForPlayback: Boolean
             ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
                 val future = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
                 serviceScope.launch {
@@ -666,14 +677,15 @@ class RadioPlaybackService : MediaLibraryService() {
                         val station = currentStation
                         resolvedStreamUrl = resolveStreamUrl(station)
 
-                        ensureForeground()
+                        // false = the system only wants metadata for its resume card.
+                        if (isForPlayback) ensureForeground()
                         val items = ImmutableList.of(buildMediaItem(station = station, uri = resolvedStreamUrl))
                         val result = MediaSession.MediaItemsWithStartPosition(
                             items, 0, androidx.media3.common.C.TIME_UNSET
                         )
                         future.set(result)
                     } catch (e: Exception) {
-                        ensureForeground()
+                        if (isForPlayback) ensureForeground()
                         val items = ImmutableList.of(buildMediaItem())
                         val result = MediaSession.MediaItemsWithStartPosition(
                             items, 0, androidx.media3.common.C.TIME_UNSET
@@ -696,6 +708,7 @@ class RadioPlaybackService : MediaLibraryService() {
             }
         }
 
+        healthProvider = ::healthSnapshot
         FileLogger.log("Service onCreate complete")
     }
 
@@ -924,6 +937,7 @@ class RadioPlaybackService : MediaLibraryService() {
             }
             ACTION_DISMISS_ALARM -> dismissAlarm()
             ACTION_SNOOZE_ALARM -> snoozeAlarm()
+            ACTION_TOGGLE_PLAYBACK -> togglePlayback()
             ACTION_SLEEP -> setSleepTimer(intent.getIntExtra(EXTRA_SLEEP_MINUTES, 0))
             ACTION_REQUEST_METADATA -> {
                 broadcastMetadataUpdate(currentTrack, currentArtist, currentAlbumArt)
@@ -942,6 +956,7 @@ class RadioPlaybackService : MediaLibraryService() {
 
     override fun onDestroy() {
         FileLogger.log("Service onDestroy")
+        healthProvider = null
         stopRecording()
         bufferingWatchdogJob?.cancel()
         idleConfirmJob?.cancel()
@@ -971,6 +986,50 @@ class RadioPlaybackService : MediaLibraryService() {
             notificationManager.createNotificationChannel(channel)
         }
     }
+
+    /**
+     * Replaces Media3's own notification with ours. Letting both exist made Media3's get
+     * dismissed whenever ours took over the foreground slot, and its dismiss action is a
+     * STOP command: the "spurious self-STOP" that interrupted playback after every start.
+     */
+    override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
+        if (startInForegroundRequired) {
+            ensureForeground()
+        } else {
+            // Stay in the foreground while recovery is reconnecting (IDLE but still wanting
+            // to play): Android may refuse to let a background service back in.
+            if (!player.playWhenReady) {
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_DETACH)
+            }
+            updateNotification()
+        }
+    }
+
+    private fun togglePlayback() {
+        when {
+            player.playWhenReady -> player.pause()
+            // play() is a no-op when IDLE, so load the station again.
+            player.playbackState == Player.STATE_IDLE -> playStationById(currentStation.id)
+            else -> player.play()
+        }
+    }
+
+    private fun healthSnapshot(): List<Pair<String, String>> = listOf(
+        "Station" to "${currentStation.name} (${currentStation.id})",
+        "State" to when (player.playbackState) {
+            Player.STATE_IDLE -> "IDLE"
+            Player.STATE_BUFFERING -> "BUFFERING"
+            Player.STATE_READY -> "READY"
+            else -> "ENDED"
+        },
+        "Playing" to "${player.isPlaying} (wants to play: ${player.playWhenReady})",
+        "Buffered" to "${player.totalBufferedDuration / 1000}s",
+        "Recovery" to "attempt $consecutiveRecoveryAttempts of $MAX_RECOVERY_ATTEMPTS" +
+            if (recoveringFromError) ", reconnecting" else "",
+        "Last title" to lastIcyTitle.ifBlank { "none" },
+        "Last error" to (player.playerError?.errorCodeName ?: "none"),
+        "Recording" to recorder.isRecording.toString(),
+    )
 
     private fun ensureForeground() {
         try {
@@ -1012,11 +1071,23 @@ class RadioPlaybackService : MediaLibraryService() {
 
         currentArtBitmap?.let { builder.setLargeIcon(it) }
 
-        val sessionToken = mediaSession?.sessionCompatToken
-        if (sessionToken != null) {
+        // Android 13+ draws its own controls from the session; older versions use this.
+        val playing = player.playWhenReady
+        builder.addAction(
+            if (playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play,
+            if (playing) "Pause" else "Play",
+            PendingIntent.getService(
+                this, 1,
+                Intent(this, RadioPlaybackService::class.java).setAction(ACTION_TOGGLE_PLAYBACK),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
+
+        mediaSession?.platformToken?.let { token ->
             builder.setStyle(
                 androidx.media.app.NotificationCompat.MediaStyle()
-                    .setMediaSession(sessionToken)
+                    .setMediaSession(MediaSessionCompat.Token.fromToken(token))
+                    .setShowActionsInCompactView(0)
             )
         }
 

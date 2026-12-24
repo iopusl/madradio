@@ -67,6 +67,12 @@
             android:exported="false"
             android:parentActivityName=".MainActivity" />
 
+        <!-- Debug info and log -->
+        <activity
+            android:name=".DebugActivity"
+            android:exported="false"
+            android:parentActivityName=".SettingsActivity" />
+
         <!-- History -->
         <activity
             android:name=".HistoryActivity"

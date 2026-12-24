@@ -34,6 +34,9 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.btnConnect.setOnClickListener { connectLastfm() }
         binding.btnSave.setOnClickListener { save() }
+        binding.btnDebug.setOnClickListener {
+            startActivity(Intent(this, DebugActivity::class.java))
+        }
     }
 
     private fun save() {

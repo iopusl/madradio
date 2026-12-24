@@ -5,6 +5,7 @@ import android.util.Log
 import java.io.File
 import java.io.FileWriter
 import java.io.PrintWriter
+import java.io.RandomAccessFile
 import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -21,6 +22,7 @@ object FileLogger {
     private const val TAG = "MadRadio"
     private const val LOG_FILENAME = "madradio.log"
     private const val MAX_BYTES = 512 * 1024L
+    private const val TAIL_BYTES = 64 * 1024L
     private val timeFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US)
 
     @Volatile
@@ -59,6 +61,26 @@ object FileLogger {
             message
         }
         write("ERROR", full)
+    }
+
+    /** The last [maxLines] log lines, reading only the end of the file. */
+    @Synchronized
+    fun tail(maxLines: Int): List<String> {
+        val file = logFile?.takeIf { it.exists() } ?: return emptyList()
+        return try {
+            RandomAccessFile(file, "r").use { raf ->
+                val start = maxOf(0L, raf.length() - TAIL_BYTES)
+                raf.seek(start)
+                val bytes = ByteArray((raf.length() - start).toInt())
+                raf.readFully(bytes)
+                val lines = String(bytes, Charsets.UTF_8).trimEnd().lines()
+                // Starting mid-file means the first line is probably cut off.
+                (if (start > 0) lines.drop(1) else lines).takeLast(maxLines)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "FileLogger tail failed", e)
+            emptyList()
+        }
     }
 
     @Synchronized
