@@ -990,7 +990,7 @@ class RadioPlaybackService : MediaLibraryService() {
     /**
      * Replaces Media3's own notification with ours. Letting both exist made Media3's get
      * dismissed whenever ours took over the foreground slot, and its dismiss action is a
-     * STOP command: the "spurious self-STOP" that interrupted playback after every start.
+     * STOP command: the "spurious self-STOP" that interrupted playback at starts and song changes.
      */
     override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
         if (startInForegroundRequired) {

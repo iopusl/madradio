@@ -8,8 +8,9 @@ Severity: 🔴 breaks playback / car audio · 🟠 degraded · 🟡 minor / clea
 
 ## Open issues
 
-### 🟠 1. Self-inflicted `stop()` after every start — FIXED 2026-12-24, car test pending
-**Was:** playback started, stopped within a second, then reconnected; in the car this showed
+### 🟠 1. Self-inflicted `stop()` at starts and song changes — FIXED 2026-12-24, car test pending
+**Was:** playback stopped itself and reconnected about 2 s later, just after starting and at
+241 of 625 logged WEQX song changes (39%). In the car this showed
 up as bursts of stops (the "IDLE storm") and could wedge the audio when switching apps.
 
 **Cause:** the log from 2026-12-10 to 12-24 attributes all 734 STOP commands to our **own
@@ -18,7 +19,7 @@ notification while Media3 posted a second one. When ours took over the foregroun
 Media3's was dismissed, and its dismiss action is a STOP command.
 
 **Fix:** `onUpdateNotification()` is overridden so there is only one notification. On-device,
-stops after start went from one per start to zero.
+self-stops went to zero, for both starts and song changes.
 
 **Still to confirm:** a drive with Android Auto, including switching to another media app.
 `grep -c "Spurious self-STOP" madradio.log` should stay at 0 for new entries.

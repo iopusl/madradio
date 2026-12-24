@@ -104,7 +104,7 @@ and homepage in one repo. Before going public:
 - **Personal details scrubbed**; the README states the app isn't affiliated with any
   station.
 
-Next: signed **v1.1.0** GitHub release (APK + `.deb`), then a Reddit post. Process in
+Signed **v1.1.0** GitHub release (APK + `.deb`): 2026-12-24. Next: a Reddit post. Process in
 [RELEASING.md](RELEASING.md).
 
 ## Later / nice-to-have
