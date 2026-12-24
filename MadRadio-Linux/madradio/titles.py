@@ -6,6 +6,7 @@ support.py). Port of the Android app's IcyTitleParser. Observed formats (2026-10
   - KUTX:              "Track - Artist", interleaved every ~30 s with "You are Listening to <show>"
   - The Current:       "Track-Artist" (no spaces), plus "The Current-" station IDs
   - WTMD / WXPN shows: "with <Host> - <Show>", "|<Show>| - <Episode>"
+  - KEXP between songs: "<Host> - The Midday Show"
 """
 
 import re
@@ -28,6 +29,9 @@ _BY_STREAM_HOST = [
 _FILLER_PHRASES = ("you are listening to", "you're listening to")
 _BREAK_PHRASES = ("will continue after", "after this break", "commercial break")
 _PROMO_DOMAIN = re.compile(r"\b[a-z0-9-]+\.(org|com|net|fm|radio|live)\b")
+
+# Only applied to KEXP, so a real song called "The Morning Show" elsewhere is safe.
+_KEXP_SHOW = re.compile(r"the (early|morning|midday|afternoon|drive time|evening|night) show")
 
 
 class Parsed(NamedTuple):
@@ -76,6 +80,8 @@ def parse(raw, stream_url, station_name):
         return Parsed(SHOW, first[5:].strip(), second)
     if first.startswith("|") and first.endswith("|"):
         return Parsed(SHOW, first.strip("|").strip(), second)
+    if "kexp" in (stream_url or "") and _KEXP_SHOW.fullmatch(second.lower()):
+        return Parsed(SHOW, first, second)
     if order == TITLE_ARTIST:
         return Parsed(SONG, second, first)
     return Parsed(SONG, first, second)

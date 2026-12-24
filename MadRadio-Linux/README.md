@@ -21,11 +21,11 @@ Linux Mint.
 ```sh
 ./build_deb.sh
 ```
-Produces `build/madradio_1.0.0_all.deb`.
+Produces `build/madradio_<version>_all.deb`.
 
 ## Install
 ```sh
-sudo apt install ./build/madradio_1.0.0_all.deb
+sudo apt install ./build/madradio_<version>_all.deb
 ```
 `apt` pulls the GStreamer/GTK dependencies automatically. Then launch **MadRadio** from
 the menu, or run `madradio` from a terminal.

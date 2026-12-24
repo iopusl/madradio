@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [RadioStation::class, Alarm::class, PlayedTrack::class, FavoriteTrack::class],
-    version = 4,
+    version = 5,
     exportSchema = false,
 )
 abstract class RadioDatabase : RoomDatabase() {
@@ -72,6 +72,18 @@ abstract class RadioDatabase : RoomDatabase() {
             }
         }
 
+        // v4 -> v5: no schema change. KEXP retired its old MP3 mount (502), so point rows
+        // still using it at the live stream. Updating in place keeps the row id that
+        // alarms, play counts and the custom order refer to.
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "UPDATE radio_stations SET streamUrl = 'https://kexp.streamguys1.com/kexp160.aac' " +
+                        "WHERE streamUrl = 'https://kexp-mp3-128.streamguys1.com/kexp128.mp3'"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): RadioDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -79,7 +91,7 @@ abstract class RadioDatabase : RoomDatabase() {
                     RadioDatabase::class.java,
                     "radio_database"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                 INSTANCE = instance
                 instance

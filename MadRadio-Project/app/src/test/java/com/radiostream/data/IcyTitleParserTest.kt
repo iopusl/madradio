@@ -39,6 +39,16 @@ class IcyTitleParserTest {
             parse("|Amazon Country| - Interview with Judy Shepard (2010)", "https://wxpnhi.xpn.org/xpnhi", "WXPN 88.5"))
     }
 
+    @Test fun kexpHostAndShowIsNotASong() {
+        val kexp = "https://kexp.streamguys1.com/kexp160.aac"
+        assertEquals(Parsed(Kind.SHOW, "Kevin Sur", "The Midday Show"),
+            parse("Kevin Sur - The Midday Show", kexp, "KEXP 90.3"))
+        assertEquals(Parsed(Kind.SONG, "The Pogues", "Fairytale of New York"),
+            parse("The Pogues - Fairytale of New York", kexp, "KEXP 90.3"))
+        assertEquals(Kind.SONG,
+            parse("Kevin Sur - The Midday Show", "https://onair.wfuv.org/onair-hi", "WFUV 90.7").kind)
+    }
+
     @Test fun blanksAreFiller() {
         assertEquals(Kind.FILLER, parse(" - ", Station.WEQX.streamUrl, "WEQX 102.7").kind)
     }

@@ -22,7 +22,7 @@ object StationPresets {
     )
 
     val all: List<RadioStation> = listOf(
-        aaa("KEXP 90.3", "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+        aaa("KEXP 90.3", "https://kexp.streamguys1.com/kexp160.aac",
             "Seattle — Alternative & Indie"),
         aaa("The Current", "https://current.stream.publicradio.org/current.mp3",
             "Minnesota Public Radio — Indie"),

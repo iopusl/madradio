@@ -10,6 +10,7 @@ import java.net.URI
  *  - KUTX:           "Track - Artist", interleaved every ~30 s with "You are Listening to <show>"
  *  - The Current:    "Track-Artist" (no spaces), plus "The Current-" station IDs
  *  - WTMD / WXPN shows: "with <Host> - <Show>", "|<Show>| - <Episode>"
+ *  - KEXP between songs: "<Host> - The Midday Show"
  */
 object IcyTitleParser {
     enum class Kind { SONG, SHOW, BREAK, FILLER }
@@ -23,6 +24,8 @@ object IcyTitleParser {
         "kutx" to Format(Order.TITLE_ARTIST),
         "publicradio" to Format(Order.TITLE_ARTIST, bareDash = true),     // The Current
     )
+    // Only applied to KEXP, so a real song called "The Morning Show" elsewhere is safe.
+    private val kexpShow = Regex("""the (early|morning|midday|afternoon|drive time|evening|night) show""")
     private val default = Format(Order.ARTIST_TITLE)
 
     // Repeats mid-song; must not replace the song on screen (or cancel its scrobble).
@@ -53,6 +56,9 @@ object IcyTitleParser {
         }
         if (first.startsWith("|") && first.endsWith("|")) {
             return Parsed(Kind.SHOW, first.trim('|').trim(), second)
+        }
+        if (streamUrl.contains("kexp") && kexpShow.matches(second.lowercase())) {
+            return Parsed(Kind.SHOW, first, second)
         }
         return if (format.order == Order.TITLE_ARTIST) Parsed(Kind.SONG, second, first)
         else Parsed(Kind.SONG, first, second)

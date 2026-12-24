@@ -62,11 +62,17 @@ def _aaa(sid, name, url, tagline):
     )
 
 
+# Preset streams that moved: old URL -> live URL. Applied to saved stations on load.
+MOVED_STREAMS = {
+    "https://kexp-mp3-128.streamguys1.com/kexp128.mp3":
+        "https://kexp.streamguys1.com/kexp160.aac",
+}
+
 # Bump when adding a new batch so user deletions of older presets stick.
 SEED_FLAG = "presets_seeded_v1"
 
 PRESETS = [
-    _aaa("kexp", "KEXP 90.3", "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+    _aaa("kexp", "KEXP 90.3", "https://kexp.streamguys1.com/kexp160.aac",
          "Seattle — Alternative & Indie"),
     _aaa("thecurrent", "The Current", "https://current.stream.publicradio.org/current.mp3",
          "Minnesota Public Radio — Indie"),

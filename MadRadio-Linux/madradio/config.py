@@ -40,6 +40,7 @@ class Config:
             st.SEED_FLAG: False,
         }
         self._load()
+        self._update_moved_streams()
         self._seed_presets_once()
 
     # --- public ---
@@ -236,6 +237,16 @@ class Config:
             pass
         except Exception:
             pass  # corrupt config -> fall back to defaults
+
+    def _update_moved_streams(self):
+        moved = False
+        for d in self._data["stations"]:
+            new_url = st.MOVED_STREAMS.get(d["stream_url"])
+            if new_url:
+                d["stream_url"] = new_url
+                moved = True
+        if moved:
+            self.save()
 
     def _seed_presets_once(self):
         if self._data.get(st.SEED_FLAG):
