@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Look up album covers"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Reconnect when a stream drops"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Sends the artist and song title to iTunes, then MusicBrainz, to find the cover."
+msgstr ""
+
+msgctxt "#30012"
+msgid "Tries again for about ten minutes, unless you stopped or paused the station."
+msgstr ""

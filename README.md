@@ -1,7 +1,7 @@
 # MadRadio
 
 A radio player for independent and listener-supported stations — **Android** (with
-Android Auto) and **Linux** (GTK). Built around WEQX 102.7, with a preset set of
+Android Auto), **Linux** (GTK) and **Kodi** (including LibreELEC). Built around WEQX 102.7, with a preset set of
 AAA / alternative stations: KEXP, The Current, WXPN, WFUV, WTMD, KCRW Eclectic24,
 KUTX and Radio Paradise.
 
@@ -30,6 +30,7 @@ the stations listed.
 |---|---|
 | [`MadRadio-Project/`](MadRadio-Project/) | Android app (Kotlin, Media3). See its [ARCHITECTURE.md](MadRadio-Project/ARCHITECTURE.md) and [KNOWN_ISSUES.md](MadRadio-Project/KNOWN_ISSUES.md). |
 | [`MadRadio-Linux/`](MadRadio-Linux/) | Linux desktop app (Python, GTK 3, GStreamer), packaged as a `.deb`. See its [README](MadRadio-Linux/README.md). |
+| [`MadRadio-Kodi/`](MadRadio-Kodi/) | Kodi 21 music add-on (Python), packaged as a `.zip`. See its [README](MadRadio-Kodi/README.md). |
 | `index.html` | The GitHub Pages homepage. |
 
 ## Building
@@ -48,6 +49,8 @@ cd MadRadio-Linux
 ./build_deb.sh
 sudo apt install ./build/madradio_*_all.deb
 ```
+
+**Kodi** — `MadRadio-Kodi/build_zip.sh`, then *Install from zip file* in Kodi.
 
 **Last.fm** — scrobbling uses your own Last.fm API key and secret, entered in the app's
 settings (get one at <https://www.last.fm/api/account/create>).

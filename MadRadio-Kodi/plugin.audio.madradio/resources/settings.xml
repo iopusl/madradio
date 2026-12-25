@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings version="1">
+  <section id="plugin.audio.madradio">
+    <category id="general" label="30000">
+      <group id="1">
+        <setting id="album_art" type="boolean" label="30001" help="30011">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="reconnect" type="boolean" label="30002" help="30012">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>
